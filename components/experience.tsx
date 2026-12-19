@@ -30,7 +30,7 @@ const education: Entry[] = [
   {
     role: 'M.S. in Computer Engineering',
     org: 'Budapest University of Technology and Economics',
-    period: '02/2025 – expected 01/2027',
+    period: '02/2025 – 01/2027',
     summary:
       'Thesis: an AI agent (Claude, MCP) that turns a user’s need into a validated chain of data-space services.',
   },
