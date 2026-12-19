@@ -41,11 +41,11 @@ export function Hero() {
           </h1>
 
           <p className='text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed'>
-            I am a{' '}
+            I&apos;m a{' '}
             <span className='font-semibold text-foreground underline decoration-primary/50 underline-offset-4'>
-              Product-Minded Engineer
-            </span>
-            . I bridge the gap between heavy engineering complexity and tangible business value.
+              software engineer
+            </span>{' '}
+            who builds backend systems and automations that people actually use.
           </p>
         </div>
 

@@ -354,8 +354,7 @@ export function Projects() {
             <span className='text-primary animate-pulse motion-reduce:animate-none'>.</span>
           </h2>
           <p className='text-muted-foreground max-w-xl text-lg'>
-            Engineering solutions that balance complexity with
-            <span className='text-foreground font-medium'> usability</span>.
+            A few things I&apos;ve built, from production systems to tools I use every day.
           </p>
         </div>
         <Link

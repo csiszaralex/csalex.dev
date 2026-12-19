@@ -29,8 +29,7 @@ export function Contact() {
             Let&apos;s work together <span className='text-primary'>.</span>
           </h2>
           <p className='text-muted-foreground text-lg max-w-xl'>
-            Interested in building something great? Whether it&apos;s a complex backend architecture
-            or an AI-driven solution.
+            Hiring, or just want to talk something through? Send me a message.
           </p>
         </div>
       </div>
@@ -58,13 +57,10 @@ export function Contact() {
               /* NORMÁL ŰRLAP ÁLLAPOT */
               <form onSubmit={handleSubmit} className='space-y-8'>
                 <div>
-                  <h3 className='font-bold text-2xl mb-2 flex items-center gap-2'>
+                  <h3 className='font-bold text-2xl flex items-center gap-2'>
                     Send a Message
                     <span className='flex h-2 w-2 rounded-full bg-primary animate-pulse motion-reduce:animate-none'></span>
                   </h3>
-                  <p className='text-muted-foreground'>
-                    Got a complex project or an engineering challenge?
-                  </p>
                 </div>
 
                 <div className='grid gap-6'>
@@ -112,7 +108,7 @@ export function Contact() {
                     <Textarea
                       id='message'
                       name='message'
-                      placeholder='Tell me about the architecture, the scope, and the goals...'
+                      placeholder="What's on your mind?"
                       aria-label='Message'
                       required
                       className='min-h-50 bg-background/50 border-border/60 focus:border-primary/50 resize-y p-4 text-base leading-relaxed'
