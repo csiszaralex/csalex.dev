@@ -2,8 +2,41 @@ import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import { Code, Download, Globe, Layers, Server } from 'lucide-react';
+import { Code, Download, Layers, Star } from 'lucide-react';
 import Link from 'next/link';
+
+// Grouped by how much of Alex's own code uses each tool (measured over his repos, 2026-12-20).
+const toolGroups = [
+  {
+    title: 'What I use most',
+    icon: Star,
+    iconClass: 'text-blue-500',
+    badgeClass: 'bg-blue-500/5 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10',
+    tools: ['TypeScript', 'Python', 'React', 'Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'n8n'],
+  },
+  {
+    title: 'Also worked with',
+    icon: Layers,
+    iconClass: 'text-purple-500',
+    badgeClass: 'bg-purple-500/5 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10',
+    tools: [
+      'FastAPI',
+      'Hono',
+      'Electron',
+      'Cloudflare Workers',
+      'Turborepo',
+      'Prisma',
+      'Vitest',
+      'Playwright',
+      'GitHub Actions',
+      'Traefik',
+      'BigQuery',
+      'WordPress',
+      'Claude API',
+      'MCP',
+    ],
+  },
+];
 
 export function About() {
   return (
@@ -19,28 +52,38 @@ export function About() {
               About Me <span className='text-primary'>.</span>
             </h2>
             <p className='text-muted-foreground text-lg max-w-xl'>
-              Engineering philosophy & background.
+              A bit about me.
             </p>
           </div>
 
           <div className='prose dark:prose-invert text-muted-foreground leading-relaxed space-y-4'>
             <p>
-              I am currently pursuing my <strong>M.S. in Computer Engineering</strong> at BME. My
-              academic background includes researching <strong>decentralized data spaces</strong>{' '}
-              and trustworthy collaboration patterns, which grounded my understanding of complex
-              distributed systems.
+              I&apos;m Alex, a software engineer with an M.S. in Computer Engineering from BME.
+              What keeps me curious is the range of the work: untangling a messy process, designing
+              how a system fits together, and then shipping it so it does its job for real people.
+              When someone brings me a problem, I listen first, ask what they actually need, and
+              only give advice if they want it.
             </p>
             <p>
-              As a <strong>Product-Minded Engineer</strong>, I value clarity over cleverness. My
-              architectural sweet spot is the <strong>Modular Monolith</strong>: structured enough
-              to scale, but simple enough to maintain. I am obsessive about{' '}
-              <strong>code hygiene</strong>—enforcing strict standards to ensure the codebase
-              remains self-documenting and reliable.
+              The work I&apos;m proudest of is the system behind my family&apos;s restaurant and
+              event venue at Lake Balaton: a custom WordPress site, a CRM whose data model I
+              designed and 60 n8n workflows that I mostly generate from Python. Together, they
+              handle enquiries, bookings, invoicing and reviews. It has been live since autumn
+              2026, keeps growing, and already saves about 20 hours of work a week.
             </p>
             <p>
-              Whether it&apos;s implementing <strong>graceful recovery mechanisms</strong> for
-              stateful services or optimizing data pipelines, I focus on engineering solutions that
-              survive contact with reality.
+              I&apos;m genuinely curious about new tools and languages, and when one grabs me, I
+              dive straight in to understand how it works, sometimes still reading about it in bed,
+              and then build a real project with it. I look for how things are put together, so a
+              new language rarely takes me long. I love automating things, just not for the sake of
+              it: I only build it if it saves more than it costs.
+            </p>
+            <p>
+              Away from the keyboard I travel, cook and watch films, and I have an odd soft spot
+              for watching emergency vehicles weave through traffic.
+            </p>
+            <p>
+              I&apos;m looking for a team where people help each other and keep raising the bar.
             </p>
           </div>
 
@@ -64,72 +107,30 @@ export function About() {
         <div className='space-y-6 pt-2'>
           <div className='flex items-center gap-2 mb-4'>
             <Code className='w-5 h-5 text-primary' />
-            <h3 className='text-lg font-bold'>Technical Arsenal</h3>
+            <h3 className='text-lg font-bold'>Tools I work with</h3>
           </div>
 
           <div className='grid gap-4'>
-            {/* Backend */}
-            <Card className='reveal bg-background/50 backdrop-blur border-border/60 hover:border-primary/20 transition-colors'>
-              <CardHeader className='py-3 px-4'>
-                <CardTitle className='text-sm font-medium flex items-center gap-2 text-foreground/80'>
-                  <Server className='w-4 h-4 text-blue-500' />
-                  Backend & Architecture
-                </CardTitle>
-              </CardHeader>
-              <CardContent className='px-4 pb-3 flex flex-wrap gap-2'>
-                {['TypeScript', 'NestJS', 'React', 'Modular Monolith', 'Python', 'FastAPI'].map((s) => (
-                  <Badge
-                    key={s}
-                    variant='secondary'
-                    className='bg-blue-500/5 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 font-normal'
-                  >
-                    {s}
-                  </Badge>
-                ))}
-              </CardContent>
-            </Card>
-
-            {/* AI & Data */}
-            <Card className='reveal bg-background/50 backdrop-blur border-border/60 hover:border-primary/20 transition-colors'>
-              <CardHeader className='py-3 px-4'>
-                <CardTitle className='text-sm font-medium flex items-center gap-2 text-foreground/80'>
-                  <Layers className='w-4 h-4 text-purple-500' />
-                  AI & Data Engineering
-                </CardTitle>
-              </CardHeader>
-              <CardContent className='px-4 pb-3 flex flex-wrap gap-2'>
-                {['Google BigQuery', 'MCP Protocol', 'n8n', 'PostgreSQL', 'Redis'].map((s) => (
-                  <Badge
-                    key={s}
-                    variant='secondary'
-                    className='bg-purple-500/5 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 font-normal'
-                  >
-                    {s}
-                  </Badge>
-                ))}
-              </CardContent>
-            </Card>
-
-            {/* Infra */}
-            <Card className='reveal bg-background/50 backdrop-blur border-border/60 hover:border-primary/20 transition-colors'>
-              <CardHeader className='py-3 px-4'>
-                <CardTitle className='text-sm font-medium flex items-center gap-2 text-foreground/80'>
-                  <Globe className='w-4 h-4 text-orange-500' />
-                  DevOps & Infrastructure
-                </CardTitle>
-              </CardHeader>
-              <CardContent className='px-4 pb-3 flex flex-wrap gap-2'>
-                {['Docker', 'Linux', 'Nginx', 'Cloudflare Workers', 'CI/CD', 'Self-hosting', 'Git'].map((s) => (
-                  <Badge
-                    key={s}
-                    variant='secondary'
-                    className='bg-orange-500/5 text-orange-700 dark:text-orange-400 hover:bg-orange-500/10 font-normal'
-                  >
-                    {s}
-                  </Badge>
-                ))}
-              </CardContent>
-            </Card>
+            {toolGroups.map(({ title, icon: Icon, iconClass, badgeClass, tools }) => (
+              <Card
+                key={title}
+                className='reveal bg-background/50 backdrop-blur border-border/60 hover:border-primary/20 transition-colors'
+              >
+                <CardHeader className='py-3 px-4'>
+                  <CardTitle className='text-sm font-medium flex items-center gap-2 text-foreground/80'>
+                    <Icon className={cn('w-4 h-4', iconClass)} />
+                    {title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className='px-4 pb-3 flex flex-wrap gap-2'>
+                  {tools.map((tool) => (
+                    <Badge key={tool} variant='secondary' className={cn('font-normal', badgeClass)}>
+                      {tool}
+                    </Badge>
+                  ))}
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </div>
