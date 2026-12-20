@@ -1,5 +1,5 @@
 import { buttonVariants } from '@/components/ui/button';
-import { contactEmail } from '@/lib/site';
+import { contactEmail, siteName } from '@/lib/site';
 import { primaryTools } from '@/lib/tools';
 import { cn } from '@/lib/utils';
 import { ArrowRight } from 'lucide-react';
@@ -27,11 +27,11 @@ export function Hero() {
           </h1>
 
           <p className='text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed'>
-            I&apos;m a{' '}
+            I&apos;m{' '}
             <span className='font-semibold text-foreground underline decoration-primary/50 underline-offset-4'>
-              software engineer
-            </span>{' '}
-            who builds backend systems and automations that people actually use.
+              {siteName}
+            </span>
+            , a software engineer who builds backend systems and automations that people actually use.
           </p>
         </div>
 
