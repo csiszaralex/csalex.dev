@@ -11,17 +11,18 @@ import {
 } from 'simple-icons';
 
 // The tools most of Alex's own code is written with (measured over his repos, 2026-12-20).
-// The hero shows them as logos, the About section as the "What I use most" group.
-export const primaryTools: { icon: SimpleIcon; monochrome?: boolean }[] = [
-  { icon: siTypescript },
-  { icon: siPython },
+// The About section lists them all as "What I use most"; the hero shows the ones marked
+// `hero` as logos (six fit one row; Alex's pick, 2026-12-20).
+export const primaryTools: { icon: SimpleIcon; hero?: boolean; monochrome?: boolean }[] = [
+  { icon: siTypescript, hero: true },
+  { icon: siPython, hero: true },
   { icon: siReact },
   // The Next.js brand color is black: follow the theme instead.
-  { icon: siNextdotjs, monochrome: true },
-  { icon: siNestjs },
-  { icon: siPostgresql },
+  { icon: siNextdotjs, hero: true, monochrome: true },
+  { icon: siNestjs, hero: true },
+  { icon: siPostgresql, hero: true },
   { icon: siDocker },
-  { icon: siN8n },
+  { icon: siN8n, hero: true },
 ];
 
 export const secondaryTools = [
