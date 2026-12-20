@@ -89,7 +89,7 @@ export function About() {
         </div>
 
         {/* --- JOBB OLDAL: TECH STACK --- */}
-        <div className='space-y-6 pt-2'>
+        <div className='space-y-6 pt-2 md:sticky md:top-24'>
           <div className='flex items-center gap-2 mb-4'>
             <Code className='w-5 h-5 text-primary' />
             <h3 className='text-lg font-bold'>Tools I work with</h3>
