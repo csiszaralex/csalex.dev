@@ -164,3 +164,22 @@
     transform: translateY(3rem) scale(0.97);
   }
 }
+
+/* The navbar starts transparent so the hero glow runs on behind it, and takes on its
+   background and border over the first 4rem of scrolling. Where scroll-driven
+   animations are unsupported it keeps the background from the start. */
+@utility navbar-fade {
+  @supports (animation-timeline: scroll()) {
+    animation: navbar-fade linear both;
+    animation-timeline: scroll();
+    animation-range: 0 4rem;
+  }
+}
+
+@keyframes navbar-fade {
+  from {
+    background-color: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+  }
+}
