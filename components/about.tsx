@@ -28,7 +28,7 @@ const toolGroups = [
 export function About() {
   return (
     <section
-      className='container max-w-6xl mx-auto px-4 py-6 border-t border-border/40'
+      className='container max-w-6xl mx-auto px-4 py-12 md:py-20 border-t border-border/40'
       id='about'
     >
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-start'>

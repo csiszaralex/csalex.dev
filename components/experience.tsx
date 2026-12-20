@@ -52,7 +52,7 @@ const education: Entry[] = [
 
 export function Experience() {
   return (
-    <section className='container max-w-6xl mx-auto px-4 py-6 border-t border-border/40' id='experience'>
+    <section className='container max-w-6xl mx-auto px-4 py-12 md:py-20 border-t border-border/40' id='experience'>
       <div className='reveal space-y-2 mb-12'>
         <h2 className='text-3xl md:text-4xl font-bold tracking-tight'>
           Experience<span className='text-primary'>.</span>
