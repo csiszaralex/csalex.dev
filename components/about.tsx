@@ -4,7 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { primaryTools, secondaryTools } from '@/lib/tools';
 import { cn } from '@/lib/utils';
 import { Code, Download, Layers, Star } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
+import portrait from '@/assets/about/portrait.jpg';
 
 const toolGroups = [
   {
@@ -90,6 +92,14 @@ export function About() {
 
         {/* --- JOBB OLDAL: TECH STACK --- */}
         <div className='space-y-6 pt-2 md:sticky md:top-24'>
+          <Image
+            src={portrait}
+            alt='Alex Csiszar'
+            placeholder='blur'
+            sizes='14rem'
+            className='reveal w-56 rounded-2xl border border-border/60 shadow-lg shadow-primary/10'
+          />
+
           <div className='flex items-center gap-2 mb-4'>
             <Code className='w-5 h-5 text-primary' />
             <h3 className='text-lg font-bold'>Tools I work with</h3>
