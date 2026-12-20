@@ -343,7 +343,10 @@ const footerButtonClass = cn(
 
 export function Projects() {
   return (
-    <section className='container max-w-6xl mx-auto px-4 py-12 md:py-20 relative' id='projects'>
+    <section
+      className='container max-w-6xl mx-auto px-4 py-12 md:py-20 relative overflow-x-clip'
+      id='projects'
+    >
       {/* Háttér dekoráció (finom gradiens folt a szekció alatt) */}
       <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-100 bg-primary/5 blur-[120px] -z-10 rounded-full pointer-events-none' />
 
