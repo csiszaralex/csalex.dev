@@ -19,7 +19,7 @@ export function Contact() {
 
   return (
     <section
-      className='container max-w-6xl mx-auto px-4 py-6 border-t border-border/40'
+      className='container max-w-6xl mx-auto px-4 py-12 md:py-20 border-t border-border/40'
       id='contact'
     >
       {/* KONZISZTENS HEADER (Balra igazítva, mint a többi) */}
