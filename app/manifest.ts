@@ -5,7 +5,7 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${siteName} Portfolio`,
-    short_name: 'AlexPortfolio',
+    short_name: siteName,
     description: siteDescription,
     start_url: '/',
     display: 'standalone',
