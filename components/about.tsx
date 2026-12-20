@@ -35,8 +35,8 @@ export function About() {
         {/* --- BAL OLDAL: BEMUTATKOZÁS --- */}
         <div className='reveal space-y-8'>
           <div className='space-y-2'>
-            <h2 className='text-3xl md:text-4xl font-bold tracking-tight flex items-center gap-2'>
-              About Me <span className='text-primary'>.</span>
+            <h2 className='text-3xl md:text-4xl font-bold tracking-tight'>
+              About Me<span className='text-primary'>.</span>
             </h2>
             <p className='text-muted-foreground text-lg max-w-xl'>
               A bit about me.
