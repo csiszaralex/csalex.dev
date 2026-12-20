@@ -309,7 +309,7 @@ const projects: Project[] = [
     title: 'AI Exhibition Guide Platform',
     category: 'Quanopt · AI Backend & Analytics',
     description:
-      'The backend of an exhibition guide app: a Python AI service answers visitors in text and voice behind a NestJS gateway, and a nightly job turns BigQuery visitor events into some 25 cached reports for an admin dashboard.',
+      'I built most of the backend of an exhibition guide app: a Python AI service answers visitors in text and voice behind a NestJS gateway, and a nightly job turns BigQuery events into some 25 cached reports.',
     tech: ['NestJS', 'Python', 'OpenAI API', 'BigQuery'],
     link: null,
     secondaryLink: null,
