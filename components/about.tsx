@@ -73,7 +73,7 @@ export function About() {
               Who&apos;s behind it<span className='text-primary'>.</span>
             </h2>
             <p className='text-muted-foreground text-lg max-w-xl'>
-              How I work, what I&apos;m looking for, and a few things away from the keyboard.
+              How I work, what I&apos;m looking for and a few things away from the keyboard.
             </p>
           </div>
 
