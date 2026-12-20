@@ -57,7 +57,7 @@ export function Experience() {
     <section className='container max-w-6xl mx-auto px-4 py-12 md:py-20 border-t border-border/40' id='experience'>
       <div className='reveal space-y-2 mb-12'>
         <h2 className='text-3xl md:text-4xl font-bold tracking-tight'>
-          Where I learned it<span className='text-primary'>.</span>
+          Where I&apos;ve been<span className='text-primary'>.</span>
         </h2>
         <p className='text-muted-foreground text-lg max-w-xl'>Jobs, degrees and a student organization I helped run.</p>
       </div>
