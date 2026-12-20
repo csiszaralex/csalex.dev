@@ -1,4 +1,4 @@
-import { contactEmail, githubUrl, linkedinUrl } from '@/lib/site';
+import { contactEmail, githubUrl, linkedinUrl, siteName } from '@/lib/site';
 import { GithubIcon, LinkedinIcon } from '@/components/brand-icons';
 import { Mail } from 'lucide-react';
 import Link from 'next/link';
@@ -6,9 +6,11 @@ import Link from 'next/link';
 export function Footer() {
   return (
     <footer className='border-t border-border/40 bg-background/50 backdrop-blur-sm py-6 mt-12'>
-      <div className='container max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6'>
+      <div className='container max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6'>
         <div className='flex flex-col items-center md:items-start gap-2'>
-          <span className='text-lg font-bold font-mono tracking-tighter'>ALEX_CSISZAR</span>
+          <span className='text-lg font-bold font-mono tracking-tighter'>
+            {siteName.toUpperCase().replaceAll(' ', '_')}
+          </span>
           <p className='text-sm text-muted-foreground text-center md:text-left'>
             © {new Date().getFullYear()} All rights reserved.
           </p>
@@ -18,7 +20,8 @@ export function Footer() {
           <Link
             href={githubUrl}
             target='_blank'
-            className='text-muted-foreground hover:text-primary transition-colors'
+            rel='noopener noreferrer'
+            className='p-3 -m-3 text-muted-foreground hover:text-primary transition-colors'
           >
             <GithubIcon className='w-5 h-5' />
             <span className='sr-only'>GitHub</span>
@@ -26,14 +29,15 @@ export function Footer() {
           <Link
             href={linkedinUrl}
             target='_blank'
-            className='text-muted-foreground hover:text-primary transition-colors'
+            rel='noopener noreferrer'
+            className='p-3 -m-3 text-muted-foreground hover:text-primary transition-colors'
           >
             <LinkedinIcon className='w-5 h-5' />
             <span className='sr-only'>LinkedIn</span>
           </Link>
           <Link
             href={`mailto:${contactEmail}`}
-            className='text-muted-foreground hover:text-primary transition-colors'
+            className='p-3 -m-3 text-muted-foreground hover:text-primary transition-colors'
           >
             <Mail className='w-5 h-5' />
             <span className='sr-only'>Email</span>
