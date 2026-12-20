@@ -37,7 +37,7 @@ export function Contact() {
       <div className='grid grid-cols-1 md:grid-cols-3 gap-8 items-start'>
         {/* Jobb Oldal: Űrlap (2 egység) */}
         <Card className='reveal md:col-span-2 border-border/60 shadow-lg shadow-primary/5'>
-          <CardContent className='p-8 md:p-10'>
+          <CardContent className='p-5 md:p-10'>
             {/* SIKERES KÜLDÉS UTÁNI ÁLLAPOT */}
             {state.succeeded ? (
               <div className='flex flex-col items-center justify-center text-center space-y-4 py-12 animate-in fade-in zoom-in duration-500 motion-reduce:animate-none'>
@@ -133,7 +133,7 @@ export function Contact() {
                       type='submit'
                       disabled={state.submitting}
                       size='lg'
-                      className='w-full md:w-auto gap-2 h-12 px-8 text-base shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all'
+                      className='w-full md:w-auto gap-2 h-12 px-8 text-base rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all'
                     >
                       {state.submitting ? (
                         <>
@@ -176,10 +176,11 @@ export function Contact() {
               <Link
                 href={linkedinUrl}
                 target='_blank'
+                rel='noopener noreferrer'
                 className='flex items-center gap-3 text-foreground/80 hover:text-primary transition-colors p-3 rounded-lg hover:bg-primary/5 -mx-3'
               >
                 <div className='bg-background p-2 rounded-full border border-border shrink-0'>
-                  <LinkedinIcon className='w-5 h-5 text-blue-600' />
+                  <LinkedinIcon className='w-5 h-5 text-blue-600 dark:text-blue-400' />
                 </div>
                 <span className='font-medium text-sm'>LinkedIn Profile</span>
               </Link>
@@ -187,6 +188,7 @@ export function Contact() {
               <Link
                 href={githubUrl}
                 target='_blank'
+                rel='noopener noreferrer'
                 className='flex items-center gap-3 text-foreground/80 hover:text-primary transition-colors p-3 rounded-lg hover:bg-primary/5 -mx-3'
               >
                 <div className='bg-background p-2 rounded-full border border-border shrink-0'>
