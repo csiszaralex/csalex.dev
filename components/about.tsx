@@ -1,40 +1,25 @@
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { primaryTools, secondaryTools } from '@/lib/tools';
 import { cn } from '@/lib/utils';
 import { Code, Download, Layers, Star } from 'lucide-react';
 import Link from 'next/link';
 
-// Grouped by how much of Alex's own code uses each tool (measured over his repos, 2026-12-20).
 const toolGroups = [
   {
     title: 'What I use most',
     icon: Star,
     iconClass: 'text-blue-500',
     badgeClass: 'bg-blue-500/5 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10',
-    tools: ['TypeScript', 'Python', 'React', 'Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'n8n'],
+    tools: primaryTools.map(({ icon }) => icon.title),
   },
   {
     title: 'Also worked with',
     icon: Layers,
     iconClass: 'text-purple-500',
     badgeClass: 'bg-purple-500/5 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10',
-    tools: [
-      'FastAPI',
-      'Hono',
-      'Electron',
-      'Cloudflare Workers',
-      'Turborepo',
-      'Prisma',
-      'Vitest',
-      'Playwright',
-      'GitHub Actions',
-      'Traefik',
-      'BigQuery',
-      'WordPress',
-      'Claude API',
-      'MCP',
-    ],
+    tools: secondaryTools,
   },
 ];
 

@@ -1,11 +1,12 @@
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { contactEmail } from '@/lib/site';
+import { primaryTools } from '@/lib/tools';
 import { cn } from '@/lib/utils';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { siDocker, siNestjs, siNextdotjs, siPython, siTypescript, type SimpleIcon } from 'simple-icons';
+import type { SimpleIcon } from 'simple-icons';
 
 export function Hero() {
   return (
@@ -26,7 +27,7 @@ export function Hero() {
               <span className='animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75'></span>
               <span className='relative inline-flex rounded-full h-2 w-2 bg-primary'></span>
             </span>
-            Open to engineering roles from 2027
+            Open to engineering roles
           </Badge>
         </div>
 
@@ -73,19 +74,16 @@ export function Hero() {
           </Link>
         </div>
 
-        {/* --- TECH STACK (Javított) --- */}
+        {/* --- TECH STACK --- */}
         <div className='mt-16 pt-8 border-t border-border/60 w-full max-w-4xl'>
           <p className='text-sm font-mono text-muted-foreground mb-8 uppercase tracking-[0.2em]'>
-            Powering Architectures With
+            What I build with
           </p>
 
           <div className='flex flex-wrap justify-center gap-8 md:gap-16'>
-            <TechLogo icon={siTypescript} />
-            <TechLogo icon={siNestjs} />
-            {/* The Next.js brand color is black: follow the theme instead. */}
-            <TechLogo icon={siNextdotjs} monochrome />
-            <TechLogo icon={siDocker} />
-            <TechLogo icon={siPython} />
+            {primaryTools.map(({ icon, monochrome }) => (
+              <TechLogo key={icon.slug} icon={icon} monochrome={monochrome} />
+            ))}
           </div>
         </div>
       </div>
