@@ -3,10 +3,11 @@ import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { primaryTools, secondaryTools } from '@/lib/tools';
 import { cn } from '@/lib/utils';
-import { Code, Download, Layers, Star } from 'lucide-react';
+import { Code, Download, Languages, Layers, MapPin, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import portrait from '@/assets/about/portrait.jpg';
+import { siteName } from '@/lib/site';
 
 const toolGroups = [
   {
@@ -25,6 +26,39 @@ const toolGroups = [
   },
 ];
 
+// Alex's answers, 2026-12-20. "Available now" stays true for as long as he is looking.
+const profileFacts = [
+  { icon: MapPin, text: 'Budapest · Remote' },
+  { icon: Languages, text: 'Hungarian, English' },
+];
+
+// Rendered twice: first in the text column on phones, beside the tools on md and up.
+function Profile({ className }: { className?: string }) {
+  return (
+    <div className={cn('reveal flex items-center gap-5', className)}>
+      <Image
+        src={portrait}
+        alt={siteName}
+        placeholder='blur'
+        sizes='9rem'
+        className='w-36 shrink-0 rounded-2xl border border-border/60 shadow-lg shadow-primary/10'
+      />
+      <ul className='space-y-3 text-sm text-muted-foreground'>
+        {profileFacts.map(({ icon: Icon, text }) => (
+          <li key={text} className='flex items-center gap-2'>
+            <Icon className='w-4 h-4 text-primary shrink-0' />
+            {text}
+          </li>
+        ))}
+        <li className='flex items-center gap-2 font-medium text-foreground'>
+          <span className='mx-1 h-2 w-2 shrink-0 rounded-full bg-green-500' />
+          Available now
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 export function About() {
   return (
     <section
@@ -42,6 +76,8 @@ export function About() {
               A bit about me.
             </p>
           </div>
+
+          <Profile className='md:hidden' />
 
           <div className='prose dark:prose-invert text-muted-foreground leading-relaxed space-y-4'>
             <p>
@@ -91,14 +127,9 @@ export function About() {
         </div>
 
         {/* --- JOBB OLDAL: TECH STACK --- */}
-        <div className='space-y-6 pt-2 md:sticky md:top-24'>
-          <Image
-            src={portrait}
-            alt='Alex Csiszar'
-            placeholder='blur'
-            sizes='14rem'
-            className='reveal w-56 rounded-2xl border border-border/60 shadow-lg shadow-primary/10'
-          />
+        {/* Sticky only where the whole column fits on screen. */}
+        <div className='space-y-6 pt-2 md:[@media(min-height:48rem)]:sticky md:top-24'>
+          <Profile className='hidden md:flex' />
 
           <div className='flex items-center gap-2 mb-4'>
             <Code className='w-5 h-5 text-primary' />
