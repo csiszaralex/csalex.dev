@@ -48,7 +48,7 @@ const education: Entry[] = [
     // Alex, 2026-12-20: the board decided on HUF 40–50M of a yearly budget of about HUF 200M.
     // Converted at the ECB rate of 2026-12-18 (365.70 HUF/EUR).
     summary:
-      'One of 8 division heads on the central board, which decided on over €100k a year of a roughly €550k budget and shared responsibility for the operations and finances of 52 groups.',
+      'One of 8 division heads on the central board, which allocated over €100k a year and oversaw 52 groups.',
   },
 ];
 
