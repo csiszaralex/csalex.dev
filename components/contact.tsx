@@ -26,7 +26,7 @@ export function Contact() {
       <div className='flex flex-col md:flex-row justify-between items-end mb-12 gap-4 md:gap-6'>
         <div className='reveal space-y-2'>
           <h2 className='text-3xl md:text-4xl font-bold tracking-tight'>
-            Let&apos;s work together <span className='text-primary'>.</span>
+            Let&apos;s work together<span className='text-primary'>.</span>
           </h2>
           <p className='text-muted-foreground text-lg max-w-xl'>
             Hiring, or just want to talk something through? Send me a message.
