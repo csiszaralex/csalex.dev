@@ -338,7 +338,7 @@ const projects: Project[] = [
 
 const footerButtonClass = cn(
   buttonVariants({ variant: 'ghost' }),
-  'flex-1 gap-2 font-mono text-xs h-10 border border-border/40 hover:bg-primary/5 hover:text-primary hover:border-primary/20 transition-all',
+  'flex-1 min-w-fit gap-2 font-mono text-xs h-10 border border-border/40 hover:bg-primary/5 hover:text-primary hover:border-primary/20 transition-all',
 );
 
 export function Projects() {
@@ -356,13 +356,14 @@ export function Projects() {
             Selected Work
             <span className='text-primary animate-pulse motion-reduce:animate-none'>.</span>
           </h2>
-          <p className='text-muted-foreground max-w-xl text-lg'>
+          <p className='text-muted-foreground max-w-2xl text-lg'>
             A few things I&apos;ve built, from production systems to tools I use every day.
           </p>
         </div>
         <Link
           href={githubUrl}
           target='_blank'
+          rel='noopener noreferrer'
           className={cn(
             buttonVariants({ variant: 'outline' }),
             'gap-2 group border-primary/20 hover:bg-primary/5 hover:text-primary transition-colors',
@@ -401,17 +402,18 @@ export function Projects() {
                 >
                   <project.icon className='w-6 h-6' />
                 </div>
-                <div className='flex items-center gap-1'>
+                <div className='flex h-8 items-center gap-1'>
                   {/* The source link sits here, so the footer keeps at most two buttons. */}
                   {project.link && (
                     <Link
                       href={project.link}
                       target='_blank'
+                      rel='noopener noreferrer'
                       aria-label={`${project.title} source code on GitHub`}
                       title='Source code'
                       className={cn(
                         buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
-                        'text-muted-foreground hover:text-primary',
+                        'max-md:size-11 text-muted-foreground hover:text-primary',
                       )}
                     >
                       <GithubIcon className='w-4 h-4' />
@@ -427,7 +429,7 @@ export function Projects() {
               </div>
 
               <CardTitle className='text-xl font-bold group-hover:text-foreground transition-colors'>
-                {project.title}
+                <h3>{project.title}</h3>
               </CardTitle>
               {/* Full color, no opacity: the 12px category needs 4.5:1, and the -700/-400
                   shades in colorClass reach it on both themes. */}
@@ -456,7 +458,7 @@ export function Projects() {
 
             <CardFooter className='pt-2 mt-auto gap-2 flex-col items-stretch'>
               {(project.gallery || project.secondaryLink) && (
-                <div className='flex gap-2'>
+                <div className='flex flex-wrap gap-2'>
                   {project.gallery && (
                     <ProjectGallery
                       title={project.title}
@@ -466,7 +468,12 @@ export function Projects() {
                     />
                   )}
                   {project.secondaryLink && (
-                    <Link href={project.secondaryLink.href} target='_blank' className={footerButtonClass}>
+                    <Link
+                      href={project.secondaryLink.href}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className={footerButtonClass}
+                    >
                       <ExternalLink className='w-4 h-4' />
                       {project.secondaryLink.label}
                     </Link>
