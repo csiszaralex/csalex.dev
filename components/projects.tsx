@@ -226,7 +226,7 @@ const projects: Project[] = [
     title: 'Self-hosted Infrastructure',
     category: 'DevOps',
     description:
-      'One Debian VM running 19 containerised services behind Traefik, pulling its configuration from git every five minutes. Secrets encrypted with sops, nightly restic backups to Cloudflare R2, admin access only over WireGuard.',
+      'One Debian VM running 19 containerized services behind Traefik, pulling its configuration from git every five minutes. Secrets encrypted with sops, nightly restic backups to Cloudflare R2, admin access only over WireGuard.',
     tech: ['Docker', 'Traefik', 'WireGuard', 'sops', 'restic'],
     link: null,
     secondaryLink: null,
