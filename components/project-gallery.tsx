@@ -65,7 +65,7 @@ export function ProjectGallery({
           {title}
           {/* In the title row, not on the image, where it would cover the app's UI. */}
           {image.hungarianUi && (
-            <span className='rounded-full border border-border px-2 py-0.5 font-mono text-[11px] font-normal text-muted-foreground'>
+            <span className='whitespace-nowrap rounded-full border border-border px-2 py-0.5 font-mono text-[11px] font-normal text-muted-foreground'>
               Hungarian UI
             </span>
           )}
@@ -94,7 +94,7 @@ export function ProjectGallery({
                 type='button'
                 onClick={() => step(-1)}
                 aria-label='Previous image'
-                className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                className={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'max-md:size-11')}
               >
                 <ChevronLeft />
               </button>
@@ -105,7 +105,7 @@ export function ProjectGallery({
                 type='button'
                 onClick={() => step(1)}
                 aria-label='Next image'
-                className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                className={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'max-md:size-11')}
               >
                 <ChevronRight />
               </button>
