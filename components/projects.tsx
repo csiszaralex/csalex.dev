@@ -60,8 +60,6 @@ type Project = {
   secondaryLink: { label: string; href: string } | null;
   // Screenshots and diagrams, shown in a dialog; the label names the button.
   gallery: { label: string; images: GalleryImage[] } | null;
-  // A short line under the buttons, e.g. why there is no source link yet.
-  note?: string;
   status: string;
   icon: LucideIcon;
   colorClass: string;
@@ -259,8 +257,11 @@ const projects: Project[] = [
     description:
       'A Claude agent that turns a free-text need into a chain of data-space services in four auditable stages, through an MCP server. A SHACL validator checks every offering; after a human signs, two Prometheus-X connectors exchange the data.',
     tech: ['Python', 'Claude API', 'MCP', 'SHACL', 'Prometheus-X'],
-    link: null,
-    secondaryLink: null,
+    link: `${githubUrl}/dataspace-ai-orchestrator`,
+    secondaryLink: {
+      label: 'Thesis (Hungarian)',
+      href: `${githubUrl}/dataspace-ai-orchestrator/blob/main/docs/thesis/thesis-submitted-2026-12-18.pdf`,
+    },
     // Images and captions come from the thesis repo (portfolio/), shot on a live run.
     // The web UI is Hungarian, like the thesis.
     gallery: {
@@ -296,7 +297,6 @@ const projects: Project[] = [
         },
       ],
     },
-    note: 'Code and thesis public after the defense',
     status: 'Research',
     icon: Bot,
     colorClass: 'text-purple-700 dark:text-purple-400',
@@ -480,9 +480,6 @@ export function Projects() {
                   <Lock className='w-3 h-3' />
                   Private Repository
                 </Button>
-              )}
-              {project.note && (
-                <p className='text-center font-mono text-[11px] text-muted-foreground'>{project.note}</p>
               )}
             </CardFooter>
           </Card>
