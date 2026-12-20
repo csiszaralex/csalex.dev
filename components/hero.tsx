@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { contactEmail } from '@/lib/site';
 import { primaryTools } from '@/lib/tools';
@@ -17,20 +16,6 @@ export function Hero() {
       <div className='absolute bottom-0 right-0 w-125 h-125 bg-blue-500/20 dark:bg-orange-500/10 blur-[100px] rounded-full pointer-events-none' />
 
       <div className='container max-w-5xl px-4 md:px-6 relative z-10 text-center flex flex-col items-center gap-8'>
-        {/* --- STATUS BADGE --- */}
-        <div className='animate-in fade-in slide-in-from-bottom-4 duration-700 motion-reduce:animate-none'>
-          <Badge
-            variant='outline'
-            className='px-4 py-1.5 text-sm font-mono tracking-wide border-primary/30 bg-primary/5 text-foreground dark:text-primary rounded-full backdrop-blur-md shadow-[0_0_15px_-3px_var(--primary)]'
-          >
-            <span className='relative flex h-2 w-2 mr-2'>
-              <span className='animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75'></span>
-              <span className='relative inline-flex rounded-full h-2 w-2 bg-primary'></span>
-            </span>
-            Open to engineering roles
-          </Badge>
-        </div>
-
         {/* --- CÍMSOR --- */}
         <div className='space-y-4'>
           <h1 className='text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter'>
