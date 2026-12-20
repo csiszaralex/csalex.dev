@@ -353,11 +353,11 @@ export function Projects() {
       <div className='reveal flex flex-col md:flex-row justify-between items-end mb-16 gap-6'>
         <div className='space-y-2'>
           <h2 className='text-3xl md:text-4xl font-bold tracking-tight'>
-            Selected Work
+            Things I&apos;ve built
             <span className='text-primary animate-pulse motion-reduce:animate-none'>.</span>
           </h2>
           <p className='text-muted-foreground max-w-2xl text-lg'>
-            A few things I&apos;ve built, from production systems to tools I use every day.
+            From production systems to small tools that take a chore off someone&apos;s plate.
           </p>
         </div>
         <Link
