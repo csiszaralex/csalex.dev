@@ -74,7 +74,7 @@ const projects: Project[] = [
     title: 'Bohém Birtok Operations',
     category: 'Business Automation',
     description:
-      "A rural event venue's back office on 60 n8n workflows: Claude pre-filters email and drafts replies that staff approve, leads land in a self-hosted CRM, deposits are tracked to payment, and a daily report ties ad spend to bookings.",
+      'The back office of a lakeside restaurant and event venue, on 60 n8n workflows: Claude pre-filters email and drafts replies that staff approve, leads land in a self-hosted CRM, deposits are tracked to payment, and a daily report ties ad spend to bookings.',
     tech: ['n8n', 'Twenty CRM', 'Claude API', 'Docker'],
     link: null,
     secondaryLink: null,

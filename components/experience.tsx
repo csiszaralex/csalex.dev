@@ -19,7 +19,7 @@ const work: Entry[] = [
   },
   {
     role: 'IT & Digital Operations',
-    org: 'Bohém Birtok · family-run event venue, part-time',
+    org: 'Bohém Birtok · family-run restaurant and event venue, part-time',
     period: '09/2026 – Present',
     summary:
       'Run the venue’s online operation: website, analytics and ad reporting, a self-hosted CRM and the n8n workflows behind it, with an AI layer that drafts email replies for human approval.',
