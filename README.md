@@ -26,7 +26,7 @@ The site is statically prerendered and hosted on Vercel.
 - **Installable PWA:** Visited pages keep working offline, with a fallback page for the rest.
 - **Security headers:** Content Security Policy and related headers, set in `next.config.ts`.
 - **SEO:** Canonical URL, Open Graph and Twitter metadata, a generated link preview image, `robots.txt` and a sitemap.
-- **Contact Form:** Serverless email handling via Formspree, with an error message when sending fails.
+- **Contact Form:** Posts to Formspree's JSON endpoint with a plain `fetch` (no client library), with a honeypot field and an error message when sending fails.
 
 ## 🚀 Local Development
 
