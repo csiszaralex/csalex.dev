@@ -81,7 +81,9 @@ export function Hero() {
           </p>
 
           <div className='flex flex-wrap justify-center gap-8 md:gap-16'>
-            {primaryTools.map(({ icon, monochrome }) => (
+            {primaryTools
+              .filter(({ hero }) => hero)
+              .map(({ icon, monochrome }) => (
               <TechLogo key={icon.slug} icon={icon} monochrome={monochrome} />
             ))}
           </div>
