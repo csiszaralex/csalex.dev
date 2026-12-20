@@ -55,9 +55,9 @@ export function Experience() {
     <section className='container max-w-6xl mx-auto px-4 py-12 md:py-20 border-t border-border/40' id='experience'>
       <div className='reveal space-y-2 mb-12'>
         <h2 className='text-3xl md:text-4xl font-bold tracking-tight'>
-          Experience<span className='text-primary'>.</span>
+          Where I learned it<span className='text-primary'>.</span>
         </h2>
-        <p className='text-muted-foreground text-lg max-w-xl'>Where the projects above come from.</p>
+        <p className='text-muted-foreground text-lg max-w-xl'>Jobs, degrees and a student organization I helped run.</p>
       </div>
 
       <div className='grid grid-cols-1 md:grid-cols-2 gap-12'>
