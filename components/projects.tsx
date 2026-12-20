@@ -259,11 +259,11 @@ const projects: Project[] = [
     tech: ['Python', 'Claude API', 'MCP', 'SHACL', 'Prometheus-X'],
     link: `${githubUrl}/dataspace-ai-orchestrator`,
     secondaryLink: {
-      label: 'Thesis (Hungarian)',
+      label: 'Thesis (PDF)',
       href: `${githubUrl}/dataspace-ai-orchestrator/blob/main/docs/thesis/thesis-submitted-2026-12-18.pdf`,
     },
     // Images and captions come from the thesis repo (portfolio/), shot on a live run.
-    // The web UI is Hungarian, like the thesis.
+    // The web UI is Hungarian; the thesis itself is in English.
     gallery: {
       label: 'Screenshots',
       images: [
