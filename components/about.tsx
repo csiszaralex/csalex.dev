@@ -148,9 +148,9 @@ export function About() {
                     {title}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className='px-4 pb-3 flex flex-wrap gap-2'>
+                <CardContent className='px-4 pb-3 flex flex-wrap gap-1.5'>
                   {tools.map((tool) => (
-                    <Badge key={tool} variant='secondary' className={cn('font-normal', badgeClass)}>
+                    <Badge key={tool} variant='secondary' className={cn('px-1.5 font-normal', badgeClass)}>
                       {tool}
                     </Badge>
                   ))}
