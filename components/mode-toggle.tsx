@@ -20,7 +20,7 @@ export function ModeToggle() {
       <DropdownMenuTrigger
         className={cn(
           buttonVariants({ variant: 'ghost', size: 'icon' }),
-          'focus-visible:ring-0 hover:bg-transparent cursor-pointer',
+          'max-md:size-11 hover:bg-transparent cursor-pointer',
         )}
       >
         <Sun className='h-[1.2rem] w-[1.2rem] text-orange-500 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0' />
