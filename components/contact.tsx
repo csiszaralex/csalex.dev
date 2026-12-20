@@ -5,17 +5,33 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { contactEmail, githubUrl, linkedinUrl } from '@/lib/site';
-import { useForm, ValidationError } from '@formspree/react';
 import { GithubIcon, LinkedinIcon } from '@/components/brand-icons';
 import { CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
 import Link from 'next/link';
+import { useState, type FormEvent } from 'react';
 
 export function Contact() {
   const formId = process.env.NEXT_PUBLIC_FORMSPREE_ID || '';
 
-  const [state, handleSubmit] = useForm(formId);
-  // Network failures (e.g. offline) arrive as form-level errors, not field errors.
-  const formError = (state.errors?.getFormErrors().length ?? 0) > 0;
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'succeeded' | 'failed'>('idle');
+
+  // A plain POST to Formspree's JSON endpoint: @formspree/react pulled Stripe into the
+  // client bundle. The browser validates the required fields before submit.
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus('submitting');
+    try {
+      const response = await fetch(`https://formspree.io/f/${formId}`, {
+        method: 'POST',
+        body: new FormData(event.currentTarget),
+        headers: { Accept: 'application/json' },
+      });
+      setStatus(response.ok ? 'succeeded' : 'failed');
+    } catch {
+      // Network failure, e.g. offline.
+      setStatus('failed');
+    }
+  }
 
   return (
     <section
@@ -39,7 +55,7 @@ export function Contact() {
         <Card className='reveal md:col-span-2 border-border/60 shadow-lg shadow-primary/5'>
           <CardContent className='p-5 md:p-10'>
             {/* SIKERES KÜLDÉS UTÁNI ÁLLAPOT */}
-            {state.succeeded ? (
+            {status === 'succeeded' ? (
               <div className='flex flex-col items-center justify-center text-center space-y-4 py-12 animate-in fade-in zoom-in duration-500 motion-reduce:animate-none'>
                 <div className='bg-green-500/10 p-4 rounded-full text-green-500 mb-2'>
                   <CheckCircle2 className='w-12 h-12' />
@@ -66,76 +82,71 @@ export function Contact() {
                 <div className='grid gap-6'>
                   <div className='grid md:grid-cols-2 gap-6'>
                     <div className='grid gap-2'>
-                      {/* Name Input */}
+                      <label htmlFor='name' className='text-sm font-medium'>
+                        Name
+                      </label>
                       <Input
                         id='name'
                         type='text'
                         name='name'
-                        placeholder='Name'
-                        aria-label='Name'
+                        autoComplete='name'
                         required
                         className='h-12 bg-background/50 border-border/60 focus:border-primary/50 transition-colors'
                       />
-                      <ValidationError
-                        prefix='Name'
-                        field='name'
-                        errors={state.errors}
-                        className='text-red-500 text-xs'
-                      />
                     </div>
                     <div className='grid gap-2'>
-                      {/* Email Input */}
+                      <label htmlFor='email' className='text-sm font-medium'>
+                        Email
+                      </label>
                       <Input
                         id='email'
                         type='email'
                         name='email'
-                        placeholder='Email'
-                        aria-label='Email'
+                        autoComplete='email'
                         required
                         className='h-12 bg-background/50 border-border/60 focus:border-primary/50 transition-colors'
-                      />
-                      <ValidationError
-                        prefix='Email'
-                        field='email'
-                        errors={state.errors}
-                        className='text-red-500 text-xs'
                       />
                     </div>
                   </div>
 
                   <div className='grid gap-2'>
-                    {/* Message Input */}
+                    <label htmlFor='message' className='text-sm font-medium'>
+                      Message
+                    </label>
                     <Textarea
                       id='message'
                       name='message'
                       placeholder="What's on your mind?"
-                      aria-label='Message'
                       required
                       className='min-h-50 bg-background/50 border-border/60 focus:border-primary/50 resize-y p-4 text-base leading-relaxed'
                     />
-                    <ValidationError
-                      prefix='Message'
-                      field='message'
-                      errors={state.errors}
-                      className='text-red-500 text-xs'
-                    />
                   </div>
 
-                  {formError && (
+                  {/* Honeypot: hidden from people, filled in by bots; Formspree drops those. */}
+                  <input
+                    type='text'
+                    name='_gotcha'
+                    tabIndex={-1}
+                    autoComplete='off'
+                    aria-hidden='true'
+                    className='hidden'
+                  />
+
+                  {status === 'failed' && (
                     <p role='alert' className='text-red-500 text-sm'>
-                      Your message could not be sent. Please check your connection and try again,
-                      or write to <strong>{contactEmail}</strong>.
+                      Your message could not be sent. Please try again, or write to{' '}
+                      <strong>{contactEmail}</strong>.
                     </p>
                   )}
 
                   <div className='flex justify-end'>
                     <Button
                       type='submit'
-                      disabled={state.submitting}
+                      disabled={status === 'submitting'}
                       size='lg'
                       className='w-full md:w-auto gap-2 h-12 px-8 text-base rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all'
                     >
-                      {state.submitting ? (
+                      {status === 'submitting' ? (
                         <>
                           <Loader2 className='w-4 h-4 animate-spin' />
                           Sending...
