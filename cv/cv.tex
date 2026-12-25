@@ -1,6 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % ---- Formázott, ATS-barát CV Sablon ----
 % ---- A v15 utódja; build: `pnpm cv` (public/CV.pdf) ----
+% ---- Szöveg: Alex jóváhagyásával, 2026-12-25 ----
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[10pt, a4paper]{article}
@@ -11,14 +12,20 @@
 \usepackage{enumitem}                         % Felsorolások testreszabása
 \usepackage[T1]{fontenc}
 \usepackage{fontawesome5}                     % Ikonok
-\usepackage{textcomp}                         % textperiodcentered
+\usepackage{textcomp}                         % textperiodcentered, texteuro
 
 % Géppel olvashatóság (ATS): minden karakter Unicode-ként nyerhető ki a PDF-ből,
 % és nincs szóelválasztás, mert egy elválasztott szó nem egyezik a kulcsszóval.
 \input{glyphtounicode}
 \pdfgentounicode=1
+% A Helvetica eurójelét a fordító egy C betűből rakja össze, ezért "C"-ként nyerődne ki.
+% Az ActualText megmondja a szövegkinyerésnek, hogy ez €.
+\usepackage{accsupp}
+\newcommand{\eur}{\BeginAccSupp{method=hex,unicode,ActualText=20AC}\texteuro\EndAccSupp{}}
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
+% Elválasztás nélkül egy hosszú szó a margóba lóghatna: inkább a szóközök nyúljanak.
+\emergencystretch=1em
 
 % ----- ÚJ CSOMAGOK A STÍLUSHOZ -----
 \usepackage{helvet}                           % Modern, talp nélküli (Helvetica) betűtípus
@@ -46,7 +53,7 @@
 }
 
 % Szekció címek formázása: \Large, NEM NAGYBETŰS, MINIMÁLIS TÉRKÖZ
-\titlespacing{\section}{0pt}{2.4ex}{0.8ex}
+\titlespacing{\section}{0pt}{1.6ex}{0.8ex}
 \titleformat{\section}
     {\Large\bfseries\color{AccentColor}}
     {}                               % Címke
@@ -71,12 +78,15 @@
 % ----- A DOKUMENTUM KEZDETE -----
 \begin{document}
 
-% ----- FEJLÉC (NÉV ÉS ELÉRHETŐSÉG) -----
+% ----- FEJLÉC (NÉV, ALCÍM ÉS ELÉRHETŐSÉG) -----
 \begin{center}
     {\Huge\bfseries ALEX CSISZÁR}
-    \vspace{1ex} % MINIMÁLIS TÉRKÖZ
+    \vspace{0.6ex}
 
-    \faMapMarker\ Budapest, Hungary \textperiodcentered\
+    {\large\color{AccentColor} Software Engineer \textperiodcentered\ Backend \& automation}
+    \vspace{0.8ex}
+
+    \faMapMarker\ Budapest, Hungary \textperiodcentered\ open to remote \textperiodcentered\
     \href{mailto:hello@csalex.dev}{\faEnvelope\ hello@csalex.dev} \textperiodcentered\
     \href{https://csalex.dev}{\faGlobe\ csalex.dev} \\
     \vspace{0.5ex}
@@ -87,71 +97,72 @@
 % ----- TAPASZTALAT -----
 \section*{Experience}
 
-\cventry{Software Engineer}{Quanopt Ltd., Budapest, Hungary (3-person software company, part-time)}{05/2024 – Present}
+\cventry{Software Engineer}{Quanopt Ltd., Budapest, Hungary (part-time)}{05/2024 – Present}
+
+\vspace{0.5ex}
+One of two developers on a client's AI exhibition-guide platform.
 \begin{itemize}
-    \item Architected a NestJS service that turns Google BigQuery data into performance statistics for exhibition owners.
-    \item Led the move from an Express wrapper to NestJS, from the cost-benefit proposal to the migration guide.
-    \item Consolidated multiple repositories into a pnpm and Turborepo monorepo.
-    \item Migrated the modules onto a generated OpenAPI contract and enforced it with CI quality gates on every pull request.
-    \item Contributed to the LLM service (Python, OpenAI) and scripted bulk generation of exhibition Q\&A for the chatbot.
-    \item Co-developed a WhatsApp bot on the chatbot backend, giving exhibition owners AI insights and controls on mobile.
-    \item Worked directly with the client's team from requirements to release, as one of two developers.
+    \item Led the move of the main API from Express to NestJS, from the cost-benefit proposal to the migration guide: over 100 endpoints, rebuilt as modules with shared guards, interceptors and exception filters.
+    \item Rewrote the Python AI service (FastAPI, OpenAI) that answers visitors in text and voice.
+    \item Built a NestJS service that turns Google BigQuery visitor data into about 25 cached reports for an admin dashboard.
+    \item Merged several repositories into one pnpm and Turborepo monorepo, with a generated OpenAPI contract and Jest tests enforced in CI on every pull request.
+    \item Work directly with the client's team, from requirements to release.
 \end{itemize}
 \vspace{0.6ex} % Logikai térköz
 
-\cventry{IT \& Digital Operations (Part-time)}{Bohém Birtok, Zamárdi, Hungary (family business: restaurant and event venue with accommodation)}{09/2026 – Present}
+\cventry{IT \& Digital Operations}{Bohém Birtok, Zamárdi, Hungary (family-run restaurant and event venue, part-time)}{05/2026 – Present}
 \begin{itemize}
-    \item Own the venue's online operation: WordPress website, analytics, ad reporting and a self-hosted Twenty CRM.
-    \item Automated the back office with 50+ n8n workflows: inquiries, bookings, deposit invoices, payment matching, reviews.
-    \item Built an AI layer that pre-filters incoming email and drafts replies; nothing reaches a guest without human approval.
+    \item Automated the back office with n8n workflows, mostly generated from Python, from inquiries and bookings to deposit invoices and reviews. This cut the workload from a 40-hour to a 20-hour week.
+    \item Designed the data model of the self-hosted CRM behind it.
+    \item Built an AI layer that filters incoming email and drafts replies; nothing reaches a guest without human approval.
+    \item Built the custom WordPress site, and a daily report that ties ad spend to bookings.
 \end{itemize}
 
 % ----- OKTATÁS -----
 \section*{Education}
 
-% Ahol egy bejegyzéshez egyetlen mondat tartozik, az sima sor, nem egyelemű felsorolás.
+% Ahol egy bejegyzéshez nincs felsorolás, a szöveg sima sor, nem egyelemű felsorolás.
 % A szakdolgozat és a TDK-díj a képzéshez tartozik, ezért nincs külön Awards szekció.
-\cventry{M.S. in Computer Engineering}{Budapest University of Technology and Economics, Budapest, Hungary}{02/2025 – Expected 01/2027}
+\cventry{M.S. in Computer Engineering}{Budapest University of Technology and Economics}{02/2025 – Expected 01/2027}
 
 \vspace{0.5ex}
+Specialization in IT Security, minor in Critical Systems. \\
 Thesis: an AI agent (Claude, MCP) that turns a user's need into a validated chain of data-space services.
 \vspace{1.2ex} % Logikai térköz
 
-\cventry{B.S. in Computer Engineering}{Budapest University of Technology and Economics, Budapest, Hungary}{09/2021 – 01/2025}
+\cventry{B.S. in Computer Engineering}{Budapest University of Technology and Economics}{09/2021 – 01/2025}
 
 \vspace{0.5ex}
-Special Prize, Scientific Students' Associations Conference (TDK), 2024, for the paper \\
-``Design and evaluation of decentralized collaboration patterns for trustworthy dataspaces''.
+Specialization in Systems Engineering. Special Prize at the 2024 Scientific Students' Associations Conference (TDK) for a paper on decentralized collaboration patterns for trustworthy data spaces.
 
 % ----- PROJEKTEK -----
 \section*{Projects}
 
-% Egy sor projektenként, hogy a CV egy oldalon maradjon.
 \begin{itemize}
-    \item \textbf{\color{AccentColor}Hub:} a new-tab dashboard on the Chrome Web Store (React, Vite) with a serverless backend on Cloudflare Workers; over 70 releases, shipped through automated CI.
-    \item \textbf{\color{AccentColor}ClaudeSwitcher:} an Electron tray app that lists all Claude Code sessions, answers their permission prompts and jumps to the right VS Code tab; over 25 releases.
-    \item \textbf{\color{AccentColor}csalex.dev:} this portfolio, a statically rendered Next.js site and offline-capable PWA with strict security headers, CI checks and a CV built from LaTeX source.
-    \item \textbf{\color{AccentColor}Self-hosted Infrastructure:} a Debian VPS with over a dozen Docker services behind Traefik, git-based deploys, sops secrets, restic backups to Cloudflare R2 and WireGuard-only admin access.
+    \item \textbf{\color{AccentColor}Hub:} a new-tab dashboard on the Chrome Web Store (React, Vite) with a serverless backend on Cloudflare Workers, tested and released through automated CI.
+    \item \textbf{\color{AccentColor}Self-hosted infrastructure:} a Debian VPS running Docker services behind Traefik, with git-based deploys, encrypted secrets, off-site backups and VPN-only admin access.
+    \item \textbf{\color{AccentColor}ClaudeSwitcher:} an Electron tray app that lists all Claude Code sessions and answers their permission prompts.
 \end{itemize}
 
 % ----- VEZETŐI TAPASZTALAT -----
 \section*{Leadership}
 
-\cventry{Head of Division}{Schönherz Engineers \& IT Students Association (SVIE), Budapest, Hungary}{01/2025 – 03/2026}
+\cventry{Head of Division}{Schönherz Engineers \& IT Students Association (SVIE), Budapest}{01/2025 – 03/2026}
 
 \vspace{0.5ex}
-One of 8 Division Heads on the central board, sharing responsibility for the operations and finances of 52 groups.
+One of 8 division heads on the central board, which allocated over \eur{}100k a year and oversaw 52 groups.
 
 % ----- KÉSZSÉGEK -----
 % Sima sorok, nem táblázat: a szövegkinyerés a táblázatot oszloponként olvasta
 % (előbb a címkék, utána a listák), így a címke elvált a tartalmától.
 \section*{Skills}
 
-\textbf{\color{AccentColor}Programming:} TypeScript, JavaScript, Python \\
-\textbf{\color{AccentColor}Frameworks \& Runtimes:} Node.js, NestJS, Express, Next.js, React, FastAPI, Electron \\
-\textbf{\color{AccentColor}Data \& AI:} PostgreSQL, MySQL, MongoDB, Google BigQuery, LLM agents, MCP, OpenAI API \\
-\textbf{\color{AccentColor}DevOps \& Tools:} Git, Linux, Docker, Traefik, GitHub Actions CI/CD, Turborepo monorepos, Cloudflare Workers, n8n \\
-\textbf{\color{AccentColor}Languages:} Hungarian (native), English (B2)
+\textbf{\color{AccentColor}Languages:} TypeScript, JavaScript, Python, SQL \\
+\textbf{\color{AccentColor}Backend:} Node.js, NestJS, Express, FastAPI, REST, OpenAPI \\
+\textbf{\color{AccentColor}Frontend:} React, Next.js \\
+\textbf{\color{AccentColor}Data \& AI:} PostgreSQL, MySQL, MongoDB, Google BigQuery, OpenAI API, Claude API, MCP \\
+\textbf{\color{AccentColor}DevOps \& testing:} Docker, Linux, GitHub Actions, Turborepo, Cloudflare Workers, Traefik, Jest, Vitest, Playwright \\
+\textbf{\color{AccentColor}Spoken languages:} Hungarian (native), English (B2)
 
 % ----- A DOKUMENTUM VÉGE -----
 \end{document}
