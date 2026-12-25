@@ -64,6 +64,8 @@ To run this project locally, you'll need the Node.js version in `.nvmrc` and the
 
 The CV's LaTeX source is `cv/cv.tex`. After changing it, run `pnpm cv` (needs a LaTeX distribution with `latexmk`, plus `pdfinfo` and `pdftotext`) and commit `public/CV.pdf` together with the source.
 
+The layout lives in `cv/style.tex`, shared with the Hungarian CV (`cv/cv-hu.tex`). That one is built with `node scripts/cv.mjs build hu` into `cv/build/cv-hu.pdf` and is never published on the site.
+
 ## 📂 Project Structure
 
 ```bash

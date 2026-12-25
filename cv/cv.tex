@@ -1,98 +1,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% ---- Formázott, ATS-barát CV Sablon ----
-% ---- A v15 utódja; build: `pnpm cv` (public/CV.pdf) ----
+% ---- Formázott, ATS-barát CV, angol változat ----
+% ---- Build: `pnpm cv` (public/CV.pdf); a stílus a style.tex-ben ----
 % ---- Szöveg: Alex jóváhagyásával, 2026-12-25 ----
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[10pt, a4paper]{article}
-\usepackage[a4paper, margin=0.55in, vmargin=0.4in]{geometry} % Szűk margó
-\usepackage[utf8]{inputenc}
-\usepackage{hyperref}                         % Kattintható linkek
-\usepackage{titlesec}                         % Szekció címek testreszabása
-\usepackage{enumitem}                         % Felsorolások testreszabása
-\usepackage[T1]{fontenc}
-\usepackage{fontawesome5}                     % Ikonok
-\usepackage{textcomp}                         % textperiodcentered, texteuro
-
-% Géppel olvashatóság (ATS): minden karakter Unicode-ként nyerhető ki a PDF-ből,
-% és nincs szóelválasztás, mert egy elválasztott szó nem egyezik a kulcsszóval.
-\input{glyphtounicode}
-\pdfgentounicode=1
-% A Helvetica eurójelét a fordító egy C betűből rakja össze, ezért "C"-ként nyerődne ki.
-% Az ActualText megmondja a szövegkinyerésnek, hogy ez €.
-\usepackage{accsupp}
-\newcommand{\eur}{\BeginAccSupp{method=hex,unicode,ActualText=20AC}\texteuro\EndAccSupp{}}
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
-% Elválasztás nélkül egy hosszú szó a margóba lóghatna: inkább a szóközök nyúljanak.
-\emergencystretch=1em
-
-% ----- ÚJ CSOMAGOK A STÍLUSHOZ -----
-\usepackage{helvet}                           % Modern, talp nélküli (Helvetica) betűtípus
-\renewcommand{\familydefault}{\sfdefault}     % Legyen a Helvetica az alapértelmezett
-\usepackage[dvipsnames]{xcolor}               % Színek használatához
-\usepackage{setspace}                         % Sorköz csökkentéséhez
-\setstretch{1.0}                              % Normál sorköz: a tartalom kényelmesen kitölti az oldalt
-
-% ----- Egyéni szín definiálása -----
-\definecolor{AccentColor}{rgb}{0.2, 0.4, 0.6} % Egy professzionális sötétkék
-
-% Nincs oldalszámozás
-\pagestyle{empty}
-
-% Nincs bekezdés-behúzás
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt} % <<<--- Biztonsági beállítás (nulla bekezdés-térköz)
-
-% Linkek színe (FEKETE)
-\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    urlcolor=black,
-    citecolor=black
-}
-
-% Szekció címek formázása: \Large, NEM NAGYBETŰS, MINIMÁLIS TÉRKÖZ
-\titlespacing{\section}{0pt}{1.6ex}{0.8ex}
-\titleformat{\section}
-    {\Large\bfseries\color{AccentColor}}
-    {}                               % Címke
-    {0em}                            % Elválasztás
-    {}                               % Kód előtte
-    [\vspace{0.5ex}\color{AccentColor}\hrule height 1.5pt\vspace{0.5ex}]
-
-% Egyéni parancs a felsorolások tömörítésére
-\setlist[itemize]{leftmargin=*, itemsep=0.15ex, topsep=0.6ex, partopsep=0ex, parsep=0ex}
-
-% ----- Bejegyzés: cím és jobbra igazított dátum, alatta a hely -----
-% A PDF tartalmi sorrendjében a dátum közvetlenül a cím után áll (pdftotext -raw).
-% #1: cím, #2: hely, #3: dátum
-\newcommand{\cventry}[3]{
-    {\large\bfseries\color{AccentColor}#1}
-    \hfill
-    {\large\bfseries\color{AccentColor}#3} \\
-    \textit{#2}
-    \vspace{2pt}
-}
+\input{style}
 
 % ----- A DOKUMENTUM KEZDETE -----
 \begin{document}
 
-% ----- FEJLÉC (NÉV, ALCÍM ÉS ELÉRHETŐSÉG) -----
-\begin{center}
-    {\Huge\bfseries ALEX CSISZÁR}
-    \vspace{0.6ex}
-
-    {\large\color{AccentColor} Software Engineer \textperiodcentered\ Backend \& automation}
-    \vspace{0.8ex}
-
-    \faMapMarker\ Budapest, Hungary \textperiodcentered\ open to remote \textperiodcentered\
-    \href{mailto:hello@csalex.dev}{\faEnvelope\ hello@csalex.dev} \textperiodcentered\
-    \href{https://csalex.dev}{\faGlobe\ csalex.dev} \\
-    \vspace{0.5ex}
-    \href{https://linkedin.com/in/csalex1}{\faLinkedin\ linkedin.com/in/csalex1} \textperiodcentered\
-    \href{https://github.com/csiszaralex}{\faGithub\ github.com/csiszaralex}
-\end{center}
+\cvheader{ALEX CSISZÁR}
+    {Software Engineer \textperiodcentered\ Backend \& automation}
+    {Budapest, Hungary \textperiodcentered\ open to remote}
 
 % ----- TAPASZTALAT -----
 \section*{Experience}
@@ -139,9 +59,9 @@ Specialization in Systems Engineering. Special Prize at the 2024 Scientific Stud
 \section*{Projects}
 
 \begin{itemize}
-    \item \textbf{\color{AccentColor}Hub:} a new-tab dashboard on the Chrome Web Store (React, Vite) with a serverless backend on Cloudflare Workers, tested and released through automated CI.
-    \item \textbf{\color{AccentColor}Self-hosted infrastructure:} a Debian VPS running Docker services behind Traefik, with git-based deploys, encrypted secrets, off-site backups and VPN-only admin access.
-    \item \textbf{\color{AccentColor}ClaudeSwitcher:} an Electron tray app that lists all Claude Code sessions and answers their permission prompts.
+    \item \cvlabel{Hub:} a new-tab dashboard on the Chrome Web Store (React, Vite) with a serverless backend on Cloudflare Workers, tested and released through automated CI.
+    \item \cvlabel{Self-hosted infrastructure:} a Debian VPS running Docker services behind Traefik, with git-based deploys, encrypted secrets, off-site backups and VPN-only admin access.
+    \item \cvlabel{ClaudeSwitcher:} an Electron tray app that lists all Claude Code sessions and answers their permission prompts.
 \end{itemize}
 
 % ----- VEZETŐI TAPASZTALAT -----
@@ -157,12 +77,12 @@ One of 8 division heads on the central board, which allocated over \eur{}100k a 
 % (előbb a címkék, utána a listák), így a címke elvált a tartalmától.
 \section*{Skills}
 
-\textbf{\color{AccentColor}Languages:} TypeScript, JavaScript, Python, SQL \\
-\textbf{\color{AccentColor}Backend:} Node.js, NestJS, Express, FastAPI, REST, OpenAPI \\
-\textbf{\color{AccentColor}Frontend:} React, Next.js \\
-\textbf{\color{AccentColor}Data \& AI:} PostgreSQL, MySQL, MongoDB, Google BigQuery, OpenAI API, Claude API, MCP \\
-\textbf{\color{AccentColor}DevOps \& testing:} Docker, Linux, GitHub Actions, Turborepo, Cloudflare Workers, Traefik, Jest, Vitest, Playwright \\
-\textbf{\color{AccentColor}Spoken languages:} Hungarian (native), English (B2)
+\cvlabel{Languages:} TypeScript, JavaScript, Python, SQL \\
+\cvlabel{Backend:} Node.js, NestJS, Express, FastAPI, REST, OpenAPI \\
+\cvlabel{Frontend:} React, Next.js \\
+\cvlabel{Data \& AI:} PostgreSQL, MySQL, MongoDB, Google BigQuery, OpenAI API, Claude API, MCP \\
+\cvlabel{DevOps \& testing:} Docker, Linux, GitHub Actions, Turborepo, Cloudflare Workers, Traefik, Jest, Vitest, Playwright \\
+\cvlabel{Spoken languages:} Hungarian (native), English (B2)
 
 % ----- A DOKUMENTUM VÉGE -----
 \end{document}

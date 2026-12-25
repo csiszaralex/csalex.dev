@@ -1,0 +1,88 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---- Formázott, ATS-barát CV, magyar változat ----
+% ---- Build: `node scripts/cv.mjs build hu` (cv/build/cv-hu.pdf); a stílus a style.tex-ben ----
+% ---- Nem kerül a weboldalra: csak jelentkezéshez csatolva ----
+% ---- Szöveg: Alex jóváhagyásával, 2026-12-26 ----
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt, a4paper]{article}
+\input{style}
+
+% Magyar szedés: a pont után nincs mondatvégi széles szóköz (pl. "2024. május").
+\frenchspacing
+
+% ----- A DOKUMENTUM KEZDETE -----
+\begin{document}
+
+\cvheader{CSISZÁR ALEX}
+    {Szoftverfejlesztő \textperiodcentered\ Backend és automatizálás}
+    {Budapest \textperiodcentered\ távmunkára nyitott}
+
+% ----- TAPASZTALAT -----
+\section*{Szakmai tapasztalat}
+
+\cventry{Szoftverfejlesztő}{Quanopt Kft., Budapest (részmunkaidő)}{2024. május – jelenleg}
+
+\vspace{0.5ex}
+Egy MI-alapú tárlatvezető platform két fejlesztőjének egyike, megrendelői projektben.
+\begin{itemize}
+    \item A központi API átállításának vezetése Expressről NestJS-re, a költség-haszon elemzéstől az átállási útmutatóig: több mint 100 végpont, modulokra bontva, közös guardokkal, interceptorokkal és kivételkezeléssel.
+    \item A látogatóknak szövegben és hangban válaszoló Python MI-szolgáltatás újraírása (FastAPI, OpenAI).
+    \item NestJS-szolgáltatás, amely a BigQuery látogatói adataiból mintegy 25 gyorsítótárazott riportot készít.
+    \item Több repó összevonása egyetlen pnpm és Turborepo monorepóba, generált OpenAPI-szerződéssel és Jest-tesztekkel, amelyeket a CI minden pull requestnél ellenőriz.
+    \item Közvetlen munka a megrendelő csapatával, az igényfelméréstől a kiadásig.
+\end{itemize}
+\vspace{0.6ex} % Logikai térköz
+
+\cventry{Informatika és digitális működés}{Bohém Birtok, Zamárdi (családi étterem és rendezvényhelyszín, részmunkaidő)}{2026. május – jelenleg}
+\begin{itemize}
+    \item Az adminisztráció automatizálása többségében Pythonból generált n8n-folyamatokkal, az érdeklődésektől és foglalásoktól az előlegszámlákig és értékelésekig. Ezzel a heti 40 órás munka 20 órásra csökkent.
+    \item A mögötte álló, saját szerveren futó CRM adatmodelljének megtervezése.
+    \item MI-réteg az e-mailek szűrésére és a válaszok előkészítésére; emberi jóváhagyás nélkül semmi nem megy ki.
+    \item Egyedi WordPress-weboldal, valamint napi riport, amely a hirdetési költést a foglalásokkal veti össze.
+\end{itemize}
+
+% ----- OKTATÁS -----
+\section*{Tanulmányok}
+
+\cventry{Mérnökinformatikus MSc}{Budapesti Műszaki és Gazdaságtudományi Egyetem}{2025. február – 2027. január (várható)}
+
+\vspace{0.5ex}
+IT-biztonság főspecializáció, kritikus rendszerek mellékspecializáció. \\
+Diplomaterv: MI-ügynök (Claude, MCP), amely a felhasználó igényéből ellenőrzött adattér-szolgáltatási láncot épít.
+\vspace{1.2ex} % Logikai térköz
+
+\cventry{Mérnökinformatikus BSc}{Budapesti Műszaki és Gazdaságtudományi Egyetem}{2021. szeptember – 2025. január}
+
+\vspace{0.5ex}
+Rendszertervezés specializáció. TDK-különdíj (2024) megbízható adatterek decentralizált együttműködési mintáiról.
+
+% ----- PROJEKTEK -----
+\section*{Projektek}
+
+\begin{itemize}
+    \item \cvlabel{Hub:} új lap irányítópult a Chrome Web Store-ban (React, Vite), Cloudflare Workers backenddel és CI-jal.
+    \item \cvlabel{Saját szerver:} Debian VPS, rajta Docker-szolgáltatások Traefik mögött, git-alapú telepítéssel, titkosított jelszókezeléssel, külső biztonsági mentéssel és csak VPN-en elérhető adminisztrációval.
+    \item \cvlabel{ClaudeSwitcher:} Electron-alapú tálcaalkalmazás a Claude Code munkamenetek és engedélykéréseik kezelésére.
+\end{itemize}
+
+% ----- VEZETŐI TAPASZTALAT -----
+\section*{Vezetői tapasztalat}
+
+\cventry{Reszortvezető}{Schönherzes Villamosmérnökök és Informatikusok Egyesülete (SVIE), Budapest}{2025. január – 2026. március}
+
+\vspace{0.5ex}
+A vezetőség nyolc reszortvezetőjének egyike. A testület évi több mint 40 millió forintról döntött, és 52 kört felügyelt.
+
+% ----- KÉSZSÉGEK -----
+% Sima sorok, nem táblázat: lásd a cv.tex Skills szekciójának megjegyzését.
+\section*{Készségek}
+
+\cvlabel{Programnyelvek:} TypeScript, JavaScript, Python, SQL \\
+\cvlabel{Backend és frontend:} Node.js, NestJS, Express, FastAPI, REST, OpenAPI, React, Next.js \\
+\cvlabel{Adat és MI:} PostgreSQL, MySQL, MongoDB, Google BigQuery, OpenAI API, Claude API, MCP \\
+\cvlabel{DevOps és tesztelés:} Docker, Linux, GitHub Actions, Turborepo, Cloudflare Workers, Traefik, Jest, Vitest, Playwright \\
+\cvlabel{Nyelvek:} magyar (anyanyelv), angol (B2)
+
+% ----- A DOKUMENTUM VÉGE -----
+\end{document}
