@@ -90,7 +90,7 @@ export function About() {
             <p>
               The work I&apos;m proudest of is the system behind my family&apos;s restaurant and
               event venue at Lake Balaton: a custom WordPress site, a CRM whose data model I
-              designed and 60 n8n workflows that I mostly generate from Python. Together, they
+              designed and n8n workflows that I mostly generate from Python. Together, they
               handle enquiries, bookings, invoicing and reviews. It has been live since autumn
               2026, keeps growing, and already saves about 20 hours of work a week.
             </p>
