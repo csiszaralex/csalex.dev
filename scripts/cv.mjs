@@ -1,6 +1,9 @@
 // Builds and checks the CV (cv/cv.tex -> public/CV.pdf).
 //
 //   node scripts/cv.mjs build            compile with latexmk, copy to public/CV.pdf, verify
+//   node scripts/cv.mjs build hu         compile the Hungarian CV (cv/cv-hu.tex) to cv/build/cv-hu.pdf
+//                                        and verify it; it is attached to applications only, so it
+//                                        never goes to public/
 //   node scripts/cv.mjs check <pdf>      verify <pdf> and compare its text with public/CV.pdf
 //
 // `build` needs a LaTeX distribution with latexmk (MiKTeX or TeX Live); both need
@@ -11,7 +14,6 @@ import { copyFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-const source = path.join(root, 'cv', 'cv.tex');
 const buildDir = path.join(root, 'cv', 'build');
 const published = path.join(root, 'public', 'CV.pdf');
 
@@ -48,15 +50,24 @@ function verify(pdf) {
 
 const [command, arg] = process.argv.slice(2);
 
-if (command === 'build') {
+// Compiles cv/<name>.tex into cv/build/<name>.pdf and checks that it is one page.
+function compile(name) {
+  const source = path.join(root, 'cv', `${name}.tex`);
   mkdirSync(buildDir, { recursive: true });
   run('latexmk', ['-pdf', '-interaction=nonstopmode', '-halt-on-error', `-outdir=${buildDir}`, source], {
     cwd: path.dirname(source),
     stdio: 'inherit',
   });
-  const built = path.join(buildDir, 'cv.pdf');
+  const built = path.join(buildDir, `${name}.pdf`);
   verify(built);
-  copyFileSync(built, published);
+  return built;
+}
+
+if (command === 'build' && arg === 'hu') {
+  const built = compile('cv-hu');
+  console.log(`Hungarian CV built: ${path.relative(root, built)} (1 page, not published)`);
+} else if (command === 'build' && !arg) {
+  copyFileSync(compile('cv'), published);
   console.log(`CV built: ${path.relative(root, published)} (1 page)`);
 } else if (command === 'check' && arg) {
   verify(arg);
@@ -65,6 +76,6 @@ if (command === 'build') {
   }
   console.log('CV check passed: one page, public/CV.pdf matches cv/cv.tex.');
 } else {
-  console.error('Usage: node scripts/cv.mjs build | check <pdf>');
+  console.error('Usage: node scripts/cv.mjs build [hu] | check <pdf>');
   process.exit(2);
 }
